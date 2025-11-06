@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Res Unit — Student Presentation</title>
+    <meta name="description" content="Res Unit — Find your perfect student room. South Africa-wide." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --indigo: #4f46e5;
+        --cyan: #06b6d4;
+        --violet: #8b5cf6;
+        --lime: #22c55e;
+        --rose: #f43f5e;
+        --amber: #f59e0b;
+        --magenta: #ec4899;
+        --text: #eef2ff;
+        --muted: #a5b4fc;
+        --bg-base: #060913;
+        --card: #0f1430;
+        --card-gloss: rgba(255,255,255,0.06);
+        --shadow: 0 10px 30px rgba(0,0,0,0.5);
+      }
+
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: Inter, Poppins, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--text);
+        background: 
+          radial-gradient(1200px 800px at 20% -10%, rgba(6,182,212,0.15), transparent 60%),
+          radial-gradient(900px 700px at 80% 20%, rgba(79,70,229,0.12), transparent 60%),
+          radial-gradient(800px 600px at 50% 80%, rgba(236,72,153,0.1), transparent 60%),
+          radial-gradient(700px 500px at 10% 60%, rgba(34,197,94,0.08), transparent 60%),
+          var(--bg-base);
+        overflow: hidden;
+        animation: gradientDrift 20s ease-in-out infinite;
+      }
+      @keyframes gradientDrift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+      }
+
+      .app {
+        position: relative;
+        width: 100%;
+        height: 100svh;
+      }
+
+      /* Coming Soon Banner */
+      .coming-soon {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        z-index: 100;
+        padding: 8px 16px;
+        background: linear-gradient(135deg, var(--cyan), var(--indigo), var(--violet));
+        background-size: 200% 200%;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        box-shadow: 0 4px 16px rgba(79,70,229,0.4);
+        animation: shimmer 3s ease-in-out infinite, pulse 2s ease-in-out infinite;
+      }
+      @keyframes shimmer {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+      }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); box-shadow: 0 4px 16px rgba(79,70,229,0.4); }
+        50% { transform: scale(1.05); box-shadow: 0 6px 24px rgba(79,70,229,0.6); }
+      }
+
+      /* Header */
+      .header {
+        position: absolute;
+        top: 16px;
+        left: 20px;
+        z-index: 20;
+        pointer-events: none;
+      }
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        pointer-events: auto;
+      }
+      .logo-mark {
+        width: 20px; height: 20px; border-radius: 6px;
+        background: conic-gradient(from 140deg, var(--indigo), var(--violet), var(--cyan));
+        box-shadow: 0 0 16px rgba(79,70,229,0.5);
+      }
+      .logo-text { font-weight: 800; letter-spacing: 0.2px; }
+
+      /* Slides wrapper */
+      .slides {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+
+      .slide {
+        position: absolute;
+        width: min(1100px, 95vw);
+        height: min(680px, 82vh);
+        background:
+          linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        padding: clamp(20px, 4vw, 40px);
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: clamp(20px, 4vw, 32px);
+        opacity: 0;
+        transform: translateX(40px) scale(0.98);
+        transition: opacity 500ms ease, transform 600ms cubic-bezier(.2,.8,.2,1);
+        pointer-events: none;
+        overflow: visible;
+      }
+      .slide.active {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        pointer-events: auto;
+      }
+      .slide .left, .slide .right {
+        position: relative;
+        overflow: visible;
+        overflow-wrap: break-word;
+      }
+
+      .headline {
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        font-size: clamp(40px, 7vw, 72px);
+        margin: 8px 0 16px 0;
+        padding: 0 10px;
+        text-wrap: balance;
+        overflow-wrap: break-word;
+        animation: headlineSlide 0.8s ease-out;
+        filter: drop-shadow(0 0 12px rgba(79,70,229,0.4));
+      }
+      @keyframes headlineSlide {
+        0% { opacity: 0; transform: translateX(-40px); }
+        100% { opacity: 1; transform: translateX(0); }
+      }
+      .headline.slide-right {
+        animation: headlineSlideRight 0.8s ease-out;
+      }
+      @keyframes headlineSlideRight {
+        0% { opacity: 0; transform: translateX(40px); }
+        100% { opacity: 1; transform: translateX(0); }
+      }
+      .one-liner { 
+        color: var(--muted); 
+        font-size: clamp(16px, 2vw, 20px); 
+        margin: 0 0 16px 0; 
+        line-height: 1.6;
+        font-weight: 500;
+        animation: fadeUpWords 1s ease-out;
+        animation-fill-mode: both;
+      }
+      .story-text {
+        color: var(--muted);
+        font-size: clamp(14px, 1.6vw, 18px);
+        line-height: 1.7;
+        margin: 12px 0 20px 0;
+        max-width: 95%;
+        padding: 0 10px;
+        font-weight: 500;
+        overflow-wrap: break-word;
+        animation: fadeUpWords 1.2s ease-out;
+        animation-fill-mode: both;
+        animation-delay: 0.2s;
+      }
+      .tagline {
+        color: var(--cyan);
+        font-size: clamp(13px, 1.5vw, 16px);
+        font-weight: 600;
+        font-style: italic;
+        margin-top: 20px;
+        padding: 0 10px;
+        opacity: 0.9;
+        animation: fadeUpWords 1.4s ease-out;
+        animation-fill-mode: both;
+        animation-delay: 0.4s;
+      }
+      @keyframes fadeUpWords {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+      .bullets { list-style: none; padding: 0; margin: 16px 0 0 0; display: grid; gap: 10px; }
+      .bullets li {
+        display: inline-flex; align-items: center; gap: 10px;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 14px; padding: 10px 14px;
+        width: fit-content;
+        max-width: 100%;
+        overflow-wrap: break-word;
+        transition: all .3s ease;
+        animation: bulletSlide 0.6s ease-out;
+        animation-delay: calc(var(--bullet) * 0.1s);
+        animation-fill-mode: both;
+      }
+      .bullets li:hover {
+        transform: translateX(8px) scale(1.05);
+        background: rgba(255,255,255,0.1);
+        box-shadow: 0 4px 16px rgba(79,70,229,0.2);
+      }
+      @keyframes bulletSlide {
+        0% { opacity: 0; transform: translateX(-20px); }
+        100% { opacity: 1; transform: translateX(0); }
+      }
+
+      .accent-ring {
+        position: absolute; inset: -2px; border-radius: 28px; pointer-events: none;
+        background: radial-gradient(600px 180px at 10% 0%, rgba(139,92,246,0.22), transparent 70%),
+                    radial-gradient(400px 220px at 100% 100%, rgba(6,182,212,0.20), transparent 70%);
+        mask: linear-gradient(black, transparent 70%);
+      }
+
+      /* Mock frames */
+      .mock-card {
+        position: relative;
+        height: 100%;
+        background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+        border: 1px dashed rgba(255,255,255,0.22);
+        border-radius: 22px;
+        display: grid; place-items: center;
+        overflow: visible;
+      }
+      .mock-label { color: #dbeafe; opacity: 0.9; font-weight: 600; font-size: 14px; letter-spacing: .3px; text-align: center; padding: 0 20px; overflow-wrap: break-word; }
+      
+      /* Visual elements */
+      .visual-content { position: absolute; inset: 0; display: grid; place-items: center; }
+      .icon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 20px; width: 100%; }
+      .icon-box {
+        aspect-ratio: 1; background: linear-gradient(135deg, rgba(79,70,229,0.15), rgba(139,92,246,0.1));
+        border: 1px solid rgba(255,255,255,0.1); border-radius: 16px;
+        display: grid; place-items: center; transition: all .3s ease;
+        animation: float 3s ease-in-out infinite;
+        animation-delay: calc(var(--i) * 0.2s);
+      }
+      .icon-box:hover { transform: scale(1.1) rotate(5deg); box-shadow: 0 8px 24px rgba(79,70,229,0.4); }
+      .icon-box svg { width: 40px; height: 40px; opacity: 0.8; transition: all .3s ease; }
+      .icon-box:hover svg { transform: scale(1.2); opacity: 1; }
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+      }
+      
+      .map-visual { position: relative; width: 80%; height: 80%; animation: breathe 4s ease-in-out infinite; }
+      .campus-pin {
+        position: absolute; width: 12px; height: 12px; border-radius: 50%;
+        background: var(--lime); box-shadow: 0 0 12px var(--lime), 0 0 24px var(--lime);
+        animation: pulse 2s infinite, float 3s ease-in-out infinite;
+      }
+      .campus-pin::before {
+        content: ''; position: absolute; inset: -8px; border-radius: 50%;
+        border: 2px solid var(--lime); animation: ripple 2s infinite;
+      }
+      @keyframes pulse { 
+        0%, 100% { opacity: 1; transform: scale(1); } 
+        50% { opacity: 0.8; transform: scale(1.3); } 
+      }
+      @keyframes ripple {
+        0% { transform: scale(0.8); opacity: 1; }
+        100% { transform: scale(2); opacity: 0; }
+      }
+      @keyframes breathe {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+      }
+      
+      .device-mockup {
+        width: 180px; height: 320px; background: linear-gradient(135deg, rgba(79,70,229,0.2), rgba(139,92,246,0.15));
+        border: 2px solid rgba(255,255,255,0.15); border-radius: 28px;
+        position: relative; box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        animation: float 4s ease-in-out infinite, glow 3s ease-in-out infinite;
+      }
+      .device-screen {
+        position: absolute; inset: 8px; background: rgba(15,20,48,0.8);
+        border-radius: 20px; overflow: hidden;
+      }
+      @keyframes glow {
+        0%, 100% { box-shadow: 0 8px 24px rgba(79,70,229,0.3), 0 0 0 rgba(79,70,229,0); }
+        50% { box-shadow: 0 8px 24px rgba(79,70,229,0.5), 0 0 40px rgba(139,92,246,0.3); }
+      }
+      
+      .flow-visual {
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        width: 100%; padding: 20px;
+      }
+      .flow-step {
+        width: 50px; height: 50px; border-radius: 12px;
+        background: linear-gradient(135deg, var(--indigo), var(--cyan));
+        display: grid; place-items: center; color: white; font-weight: 700;
+        box-shadow: 0 4px 12px rgba(79,70,229,0.4);
+        animation: flowPulse 2s ease-in-out infinite;
+        animation-delay: calc(var(--step) * 0.3s);
+        transition: all .3s ease;
+      }
+      .flow-step:hover { transform: scale(1.2) rotate(5deg); box-shadow: 0 8px 24px rgba(79,70,229,0.6); }
+      .flow-connector {
+        width: 30px; height: 3px; background: linear-gradient(90deg, var(--indigo), var(--cyan));
+        border-radius: 2px;
+        animation: flowMove 2s ease-in-out infinite;
+        animation-delay: calc(var(--conn) * 0.3s);
+        position: relative;
+      }
+      .flow-connector::after {
+        content: ''; position: absolute; right: -4px; top: 50%;
+        width: 0; height: 0; border-left: 6px solid var(--cyan);
+        border-top: 3px solid transparent; border-bottom: 3px solid transparent;
+        transform: translateY(-50%);
+        animation: flowArrow 2s ease-in-out infinite;
+        animation-delay: calc(var(--conn) * 0.3s);
+      }
+      @keyframes flowPulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+      }
+      @keyframes flowMove {
+        0%, 100% { opacity: 0.6; }
+        50% { opacity: 1; }
+      }
+      @keyframes flowArrow {
+        0%, 100% { transform: translateY(-50%) translateX(0); opacity: 0.6; }
+        50% { transform: translateY(-50%) translateX(4px); opacity: 1; }
+      }
+      
+      .card-grid {
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 20px; width: 100%;
+      }
+      .mini-card {
+        aspect-ratio: 1.2; background: linear-gradient(135deg, rgba(79,70,229,0.12), rgba(139,92,246,0.08));
+        border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
+        padding: 12px; display: flex; flex-direction: column; gap: 8px;
+        animation: cardFloat 4s ease-in-out infinite;
+        animation-delay: calc(var(--card) * 0.2s);
+        transition: all .3s ease;
+      }
+      .mini-card:hover { transform: translateY(-8px) scale(1.05); box-shadow: 0 12px 32px rgba(79,70,229,0.3); }
+      .mini-card-header { 
+        height: 60%; background: rgba(255,255,255,0.05); border-radius: 8px;
+        animation: shimmer 3s ease-in-out infinite;
+        animation-delay: calc(var(--card) * 0.2s);
+      }
+      .mini-card-footer { 
+        height: 20%; background: rgba(255,255,255,0.03); border-radius: 6px;
+        animation: shimmer 3s ease-in-out infinite;
+        animation-delay: calc(var(--card) * 0.2s + 0.5s);
+      }
+      @keyframes cardFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-6px); }
+      }
+      @keyframes shimmer {
+        0%, 100% { opacity: 0.5; }
+        50% { opacity: 0.8; }
+      }
+      
+      .chat-bubbles {
+        display: flex; flex-direction: column; gap: 12px; padding: 20px; width: 100%;
+      }
+      .bubble {
+        padding: 12px 16px; border-radius: 16px; max-width: 70%;
+        background: linear-gradient(135deg, rgba(79,70,229,0.2), rgba(139,92,246,0.15));
+        border: 1px solid rgba(255,255,255,0.1);
+        animation: bubbleIn 0.6s ease-out;
+        animation-delay: calc(var(--bubble) * 0.2s);
+        animation-fill-mode: both;
+        transition: all .3s ease;
+      }
+      .bubble:hover { transform: scale(1.05); box-shadow: 0 4px 16px rgba(79,70,229,0.3); }
+      .bubble.right { 
+        align-self: flex-end; background: linear-gradient(135deg, rgba(6,182,212,0.2), rgba(34,197,94,0.15));
+        animation-delay: calc(var(--bubble) * 0.2s + 0.1s);
+      }
+      @keyframes bubbleIn {
+        0% { opacity: 0; transform: translateY(20px) scale(0.8); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      
+      .wishlist-grid {
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 20px; width: 100%;
+      }
+      .wish-item {
+        aspect-ratio: 1; background: linear-gradient(135deg, rgba(244,63,94,0.15), rgba(245,158,11,0.1));
+        border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
+        display: grid; place-items: center; position: relative;
+        animation: wishFloat 3s ease-in-out infinite;
+        animation-delay: calc(var(--wish) * 0.15s);
+        transition: all .3s ease;
+      }
+      .wish-item:hover { transform: scale(1.1) rotate(2deg); box-shadow: 0 8px 24px rgba(244,63,94,0.3); }
+      .heart-icon { 
+        position: absolute; top: 8px; right: 8px; color: var(--rose);
+        animation: heartbeat 1.5s ease-in-out infinite;
+        animation-delay: calc(var(--wish) * 0.15s);
+        filter: drop-shadow(0 0 8px var(--rose));
+      }
+      @keyframes wishFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+      }
+      @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        25% { transform: scale(1.2); }
+        50% { transform: scale(1); }
+      }
+      
+      .stars-visual {
+        display: flex; gap: 8px; align-items: center; justify-content: center;
+        padding: 20px; flex-wrap: wrap;
+      }
+      .star { 
+        color: var(--amber); font-size: 24px;
+        animation: starTwinkle 2s ease-in-out infinite;
+        animation-delay: calc(var(--star) * 0.15s);
+        filter: drop-shadow(0 0 8px var(--amber));
+        transition: all .3s ease;
+      }
+      .star:hover { transform: scale(1.3) rotate(15deg); }
+      @keyframes starTwinkle {
+        0%, 100% { opacity: 0.8; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.2); }
+      }
+      
+      .photo-grid {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 20px; width: 100%;
+      }
+      .photo-item {
+        aspect-ratio: 1; background: linear-gradient(135deg, rgba(139,92,246,0.2), rgba(79,70,229,0.15));
+        border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;
+        animation: photoFloat 4s ease-in-out infinite;
+        animation-delay: calc(var(--photo) * 0.1s);
+        transition: all .3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .photo-item::before {
+        content: ''; position: absolute; inset: 0;
+        background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+        transform: translateX(-100%);
+        animation: photoShine 3s ease-in-out infinite;
+        animation-delay: calc(var(--photo) * 0.1s);
+      }
+      .photo-item:hover { transform: scale(1.1) rotate(3deg); box-shadow: 0 8px 24px rgba(139,92,246,0.4); z-index: 10; }
+      @keyframes photoFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-4px); }
+      }
+      @keyframes photoShine {
+        0% { transform: translateX(-100%); }
+        50%, 100% { transform: translateX(200%); }
+      }
+      
+      .qr-code {
+        width: 140px; height: 140px; background: white; border-radius: 12px;
+        display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; padding: 8px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        animation: qrPulse 2s ease-in-out infinite, qrRotate 20s linear infinite;
+        position: relative;
+      }
+      .qr-code::before {
+        content: ''; position: absolute; inset: -4px;
+        border: 2px solid var(--cyan); border-radius: 16px;
+        animation: qrGlow 2s ease-in-out infinite;
+        opacity: 0.5;
+      }
+      .qr-cell { 
+        background: #000; border-radius: 2px;
+        animation: qrCell 3s ease-in-out infinite;
+        animation-delay: calc(var(--cell) * 0.05s);
+      }
+      .qr-cell:nth-child(odd) { background: transparent; }
+      @keyframes qrPulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+      }
+      @keyframes qrRotate {
+        0%, 100% { transform: rotate(0deg); }
+        50% { transform: rotate(2deg); }
+      }
+      @keyframes qrGlow {
+        0%, 100% { opacity: 0.3; transform: scale(1); }
+        50% { opacity: 0.7; transform: scale(1.05); }
+      }
+      @keyframes qrCell {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+      }
+
+      .badge-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+      .badge {
+        font-size: 13px; color: #e2e8f0;
+        background: linear-gradient(180deg, rgba(79,70,229,0.28), rgba(79,70,229,0.14));
+        border: 1px solid rgba(99,102,241,0.35);
+        border-radius: 999px; padding: 8px 12px;
+      }
+
+      /* Controls */
+      .controls {
+        position: absolute; inset: auto 0 18px 0; display: grid; place-items: center; gap: 12px;
+        z-index: 30;
+      }
+      .dots { display: flex; gap: 10px; align-items: center; justify-content: center; }
+      .dot {
+        width: 10px; height: 10px; border-radius: 50%;
+        background: rgba(255,255,255,0.25);
+        border: 1px solid rgba(255,255,255,0.28);
+        transition: transform .25s ease, background .25s ease;
+        cursor: pointer;
+      }
+      .dot.active { 
+        background: var(--indigo); 
+        box-shadow: 0 0 0 4px rgba(79,70,229,0.2), 0 0 16px rgba(79,70,229,0.4); 
+        transform: scale(1.2);
+        animation: dotPulse 2s ease-in-out infinite;
+      }
+      .dot:hover { transform: scale(1.3); background: rgba(255,255,255,0.4); }
+      @keyframes dotPulse {
+        0%, 100% { box-shadow: 0 0 0 4px rgba(79,70,229,0.2), 0 0 16px rgba(79,70,229,0.4); }
+        50% { box-shadow: 0 0 0 6px rgba(79,70,229,0.3), 0 0 24px rgba(79,70,229,0.6); }
+      }
+
+      .nav {
+        position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between;
+        padding: 0 16px;
+        pointer-events: none;
+      }
+      .btn {
+        pointer-events: auto;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        width: 44px; height: 44px; border-radius: 12px;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.12);
+        color: var(--text);
+        cursor: pointer; backdrop-filter: blur(6px);
+        transition: background .2s ease, transform .1s ease;
+      }
+      .btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+      .btn:hover { 
+        background: rgba(255,255,255,0.14); 
+        transform: scale(1.1);
+        box-shadow: 0 4px 16px rgba(79,70,229,0.3);
+      }
+      .btn:active { transform: scale(0.96); }
+      .btn svg { transition: transform .3s ease; }
+      .btn:hover svg { transform: scale(1.2); }
+
+      /* Flow (Slide 3) */
+      .flow {
+        display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; margin-top: 14px; align-items: center;
+      }
+      .node { text-align: center; padding: 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12);
+        background: linear-gradient(180deg, rgba(99,102,241,0.18), rgba(99,102,241,0.06)); font-weight: 700; }
+      .arrow { height: 4px; background: linear-gradient(90deg, var(--indigo), var(--cyan)); border-radius: 999px; }
+
+      /* Parallax decorative orbs */
+      .orb { position: absolute; border-radius: 50%; filter: blur(18px); opacity: 0.5; pointer-events: none; mix-blend-mode: screen; }
+      .orb.indigo { background: radial-gradient(circle at 30% 30%, rgba(79,70,229,0.7), transparent 60%); width: 240px; height: 240px; top: -40px; left: -40px; }
+      .orb.cyan { background: radial-gradient(circle at 70% 70%, rgba(6,182,212,0.6), transparent 60%); width: 220px; height: 220px; bottom: 20px; right: -20px; }
+
+      /* Responsive */
+      @media (max-width: 980px) {
+        .slide { grid-template-columns: 1fr; height: min(720px, 85vh); }
+        .mock-card { min-height: 260px; }
+        .flow { grid-template-columns: repeat(7, 1fr); }
+      }
+      @media (max-width: 560px) {
+        .headline { font-size: clamp(28px, 8vw, 42px); }
+        .btn { width: 40px; height: 40px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app" id="app" aria-live="polite">
+      <div class="header">
+        <div class="logo" aria-label="Res Unit logo placeholder" role="img">
+          <div class="logo-mark" aria-hidden="true"></div>
+          <div class="logo-text">Res Unit</div>
+        </div>
+      </div>
+
+      <div class="slides" id="slides" role="group" aria-roledescription="carousel" aria-label="Res Unit presentation" aria-live="polite">
+
+        <!-- Slide 1 -->
+        <section class="slide active" data-index="0" aria-label="Welcome to Res Unit">
+          <div class="coming-soon">Coming Soon</div>
+          <span class="accent-ring" aria-hidden="true"></span>
+          <div class="left">
+            <h1 class="headline">Find Your Perfect Student Room — Coming Soon.</h1>
+            <p class="story-text">You just got accepted. You're new in the city.<br>You open Res Unit, and everything — rooms, photos, reviews — is waiting for you.<br>Safe. Verified. Affordable.</p>
+            <p class="tagline">"The Smart Way to Find Home."</p>
+          </div>
+          <div class="right">
+            <div class="mock-card" aria-label="Map of South Africa placeholder">
+              <div class="visual-content">
+                <div class="map-visual">
+                  <svg viewBox="0 0 200 240" style="width: 100%; height: 100%; opacity: 0.3;">
+                    <path d="M100 20 L180 60 L160 180 L40 200 L20 100 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                  <div class="campus-pin" style="top: 30%; left: 60%;"></div>
+                  <div class="campus-pin" style="top: 50%; left: 40%; animation-delay: 0.5s;"></div>
+                  <div class="campus-pin" style="top: 70%; left: 70%; animation-delay: 1s;"></div>
+                </div>
+              </div>
+              <div class="mock-label">Interactive Map of South Africa Campuses</div>
+              <div class="orb indigo"></div>
+              <div class="orb cyan"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 2 -->
+        <section class="slide" data-index="1" aria-label="What Students Get">
+          <div class="coming-soon">Coming Soon</div>
+          <span class="accent-ring" aria-hidden="true"></span>
+          <div class="left">
+            <h1 class="headline slide-right">Everything You Need — in One App.</h1>
+            <p class="story-text">No fake listings. No endless calls.<br>Just open the app — see real rooms, real prices, real people.</p>
+            <ul class="bullets" aria-label="Features list">
+              <li>🏠 Verified Rooms – trusted landlords only.</li>
+              <li>📸 Virtual Tours – walk the room before you move.</li>
+              <li>💬 In-App Chat – ask questions instantly.</li>
+              <li>❤️ Wishlist & Alerts – save and get updates.</li>
+              <li>⭐ Reviews – hear it from real students.</li>
+            </ul>
+            <p class="tagline">"Housing made honest."</p>
+          </div>
+          <div class="right">
+            <div class="mock-card" aria-label="Device mockups placeholder">
+              <div class="visual-content">
+                <div class="device-mockup">
+                  <div class="device-screen">
+                    <div class="icon-grid">
+                      <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+                      <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg></div>
+                      <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                      <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                      <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+                      <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mock-label">Mobile App Interface Preview</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 3 -->
+        <section class="slide" data-index="2" aria-label="How It Works">
+          <div class="coming-soon">Coming Soon</div>
+          <span class="accent-ring" aria-hidden="true"></span>
+          <div class="left">
+            <h1 class="headline">Your Room in Four Easy Steps.</h1>
+            <p class="story-text">Search → Compare → Chat → Move In.<br>It's that simple.</p>
+            <p class="story-text" style="margin-top: 12px;">You find it, you message, you visit, you move in —<br>and Res Unit walks with you the whole way.</p>
+            <div class="flow" aria-label="Step flow">
+              <div class="node">Search</div>
+              <div class="arrow" aria-hidden="true"></div>
+              <div class="node">Compare</div>
+              <div class="arrow" aria-hidden="true"></div>
+              <div class="node">Chat</div>
+              <div class="arrow" aria-hidden="true"></div>
+              <div class="node">Move In</div>
+            </div>
+            <div style="margin-top: 20px; padding: 10px 16px; background: rgba(79,70,229,0.15); border-radius: 12px; font-size: 13px; text-align: center; opacity: 0.9;">Launching soon on Android & iOS.</div>
+          </div>
+          <div class="right">
+            <div class="mock-card" aria-label="Flow animation placeholder">
+              <div class="visual-content">
+                <div class="flow-visual">
+                  <div class="flow-step">1</div>
+                  <div class="flow-connector"></div>
+                  <div class="flow-step">2</div>
+                  <div class="flow-connector"></div>
+                  <div class="flow-step">3</div>
+                  <div class="flow-connector"></div>
+                  <div class="flow-step">4</div>
+                </div>
+              </div>
+              <div class="mock-label">Simple 4-Step Process</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 4 -->
+        <section class="slide" data-index="3" aria-label="Accommodation Deep Dive">
+          <div class="coming-soon">Coming Soon</div>
+          <span class="accent-ring" aria-hidden="true"></span>
+          <div class="left">
+            <h1 class="headline slide-right">Browse. Compare. Decide.</h1>
+            <p class="story-text">Every detail matters — and you'll see it all before you move.</p>
+            <ul class="bullets">
+              <li>📍 Distance to campus/work.</li>
+              <li>⚙️ Filters for Wi-Fi, study desks, security.</li>
+              <li>🖼️ HD photos, videos, and virtual tours.</li>
+              <li>🛡️ Safety notes and verified ID badges.</li>
+            </ul>
+            <p class="tagline">"You'll never rent blind again."</p>
+          </div>
+          <div class="right">
+            <div class="mock-card" aria-label="Listing grid placeholder">
+              <div class="visual-content">
+                <div class="card-grid">
+                  <div class="mini-card">
+                    <div class="mini-card-header"></div>
+                    <div class="mini-card-footer"></div>
+                  </div>
+                  <div class="mini-card">
+                    <div class="mini-card-header"></div>
+                    <div class="mini-card-footer"></div>
+                  </div>
+                  <div class="mini-card">
+                    <div class="mini-card-header"></div>
+                    <div class="mini-card-footer"></div>
+                  </div>
+                  <div class="mini-card">
+                    <div class="mini-card-header"></div>
+                    <div class="mini-card-footer"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="mock-label">Room Listings with Filters</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 5 -->
+        <section class="slide" data-index="4" aria-label="Chat and Viewings">
+          <div class="coming-soon">Coming Soon</div>
+          <span class="accent-ring" aria-hidden="true"></span>
+          <div class="left">
+            <h1 class="headline">Talk to the Right Person, Fast.</h1>
+            <p class="story-text">No waiting for replies on social media.<br>No unanswered messages.</p>
+            <ul class="bullets">
+              <li>💬 Instant in-app chat.</li>
+              <li>🗓️ Tap to book a viewing.</li>
+              <li>📍 Get directions to the door.</li>
+            </ul>
+            <p class="tagline">"Because time is money — and comfort."</p>
+          </div>
+          <div class="right">
+            <div class="mock-card" aria-label="Chat UI placeholder">
+              <div class="visual-content">
+                <div class="chat-bubbles">
+                  <div class="bubble">Hi, is this room still available?</div>
+                  <div class="bubble right">Yes! Would you like to schedule a viewing?</div>
+                  <div class="bubble">That would be great!</div>
+                </div>
+              </div>
+              <div class="mock-label">In-App Messaging System</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 6 -->
+        <section class="slide" data-index="5" aria-label="Save and Alerts">
+          <div class="coming-soon">Coming Soon</div>
+          <span class="accent-ring" aria-hidden="true"></span>
+          <div class="left">
+            <h1 class="headline slide-right">Keep Your Shortlist Tight.</h1>
+            <p class="story-text">Love a place? Save it.<br>Need a cheaper one? Get alerts.<br>Want to move next semester?<br>We'll remind you when new listings open.</p>
+            <p class="tagline">"Stay one step ahead."</p>
+          </div>
+          <div class="right">
+            <div class="mock-card" aria-label="Wishlist placeholder">
+              <div class="visual-content">
+                <div class="wishlist-grid">
+                  <div class="wish-item">
+                    <svg class="heart-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </div>
+                  <div class="wish-item">
+                    <svg class="heart-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </div>
+                  <div class="wish-item">
+                    <svg class="heart-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </div>
+                  <div class="wish-item">
+                    <svg class="heart-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </div>
+                </div>
+              </div>
+              <div class="mock-label">Favorites & Saved Listings</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 7 -->
+        <section class="slide" data-index="6" aria-label="Reviews and Safety">
+          <div class="coming-soon">Coming Soon</div>
+          <span class="accent-ring" aria-hidden="true"></span>
+          <div class="left">
+            <h1 class="headline">Learn from Other Students.</h1>
+            <p class="story-text">You're not alone anymore.</p>
+            <ul class="bullets">
+              <li>⭐ See real ratings for security, noise, cleanliness.</li>
+              <li>🚩 Report a listing with one tap.</li>
+              <li>🆘 Emergency button always ready.</li>
+            </ul>
+            <p class="tagline">"Built for students. Protected by students."</p>
+          </div>
+          <div class="right">
+            <div class="mock-card" aria-label="Reviews placeholder">
+              <div class="visual-content">
+                <div class="stars-visual">
+                  <span class="star">★</span>
+                  <span class="star">★</span>
+                  <span class="star">★</span>
+                  <span class="star">★</span>
+                  <span class="star">★</span>
+                  <div style="width: 100%; text-align: center; margin-top: 12px; font-size: 12px; opacity: 0.7;">4.8/5 from 1,234 reviews</div>
+                </div>
+              </div>
+              <div class="mock-label">Student Reviews & Ratings</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 8 -->
+        <section class="slide" data-index="7" aria-label="Photographers Graduations">
+          <div class="coming-soon">Coming Soon</div>
+          <span class="accent-ring" aria-hidden="true"></span>
+          <div class="left">
+            <h1 class="headline slide-right">Book a Trusted Photographer.</h1>
+            <p class="story-text">Graduation day? Sorted.</p>
+            <ul class="bullets">
+              <li>📸 Choose verified photographers near you.</li>
+              <li>🖼️ View portfolios instantly.</li>
+              <li>🗓️ Schedule your shoot in-app.</li>
+              <li>👨‍👩‍👧 Family portraits at your campus gate.</li>
+            </ul>
+            <p class="tagline">"Capture your journey — right from Res Unit."</p>
+          </div>
+          <div class="right">
+            <div class="mock-card" aria-label="Portfolio placeholder">
+              <div class="visual-content">
+                <div class="photo-grid">
+                  <div class="photo-item"></div>
+                  <div class="photo-item"></div>
+                  <div class="photo-item"></div>
+                  <div class="photo-item"></div>
+                  <div class="photo-item"></div>
+                  <div class="photo-item"></div>
+                </div>
+              </div>
+              <div class="mock-label">Photographer Portfolios</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 9 -->
+        <section class="slide" data-index="8" aria-label="Student Bazaar">
+          <div class="coming-soon">Coming Soon</div>
+          <span class="accent-ring" aria-hidden="true"></span>
+          <div class="left">
+            <h1 class="headline">Beyond Housing.</h1>
+            <p class="story-text">Res Unit isn't just rooms — it's opportunity.</p>
+            <ul class="bullets">
+              <li>💼 Find internships posted by real companies.</li>
+              <li>🎓 Discover bursaries you didn't even know existed.</li>
+              <li>🛍️ Get discounts on Wi-Fi, meals, and campus services.</li>
+            </ul>
+            <p class="story-text" style="margin-top: 16px;">Your student life, upgraded — everything you need in one trusted space.</p>
+            <p class="tagline">"Res Unit — Where Students Live, Learn, and Grow."</p>
+          </div>
+          <div class="right">
+            <div class="mock-card" aria-label="QR & Offers placeholder">
+              <div class="visual-content" style="flex-direction: column; gap: 20px;">
+                <div class="qr-code">
+                  <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+                  <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+                  <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+                  <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+                  <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+                  <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+                  <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+                  <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+                </div>
+                <div style="font-size: 12px; opacity: 0.7; text-align: center;">Scan to explore offers</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="nav" aria-hidden="false">
+        <button class="btn" id="prev" aria-label="Previous slide" title="Previous (←)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="btn" id="next" aria-label="Next slide" title="Next (→)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="controls">
+        <div class="dots" id="dots" role="tablist" aria-label="Slide indicators"></div>
+      </div>
+
+      <!-- Confetti Canvas -->
+      <canvas id="confetti" width="0" height="0" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; mix-blend-mode:screen;"></canvas>
+    </div>
+
+    <script>
+      (function() {
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const dotsEl = document.getElementById('dots');
+        const prevBtn = document.getElementById('prev');
+        const nextBtn = document.getElementById('next');
+        const app = document.getElementById('app');
+        const confetti = document.getElementById('confetti');
+        const ctx = confetti.getContext('2d');
+        let index = 0;
+
+        // Set CSS variables for staggered animations
+        document.querySelectorAll('.icon-box').forEach((el, i) => el.style.setProperty('--i', i));
+        document.querySelectorAll('.bullets li').forEach((el, i) => el.style.setProperty('--bullet', i));
+        document.querySelectorAll('.flow-step').forEach((el, i) => el.style.setProperty('--step', i));
+        document.querySelectorAll('.flow-connector').forEach((el, i) => el.style.setProperty('--conn', i));
+        document.querySelectorAll('.mini-card').forEach((el, i) => el.style.setProperty('--card', i));
+        document.querySelectorAll('.bubble').forEach((el, i) => el.style.setProperty('--bubble', i));
+        document.querySelectorAll('.wish-item').forEach((el, i) => el.style.setProperty('--wish', i));
+        document.querySelectorAll('.star').forEach((el, i) => el.style.setProperty('--star', i));
+        document.querySelectorAll('.photo-item').forEach((el, i) => el.style.setProperty('--photo', i));
+        document.querySelectorAll('.qr-cell').forEach((el, i) => el.style.setProperty('--cell', i));
+
+        // Create dots
+        slides.forEach((_, i) => {
+          const d = document.createElement('button');
+          d.className = 'dot' + (i === 0 ? ' active' : '');
+          d.setAttribute('role', 'tab');
+          d.setAttribute('aria-label', `Slide ${i+1}`);
+          d.addEventListener('click', () => goTo(i));
+          dotsEl.appendChild(d);
+        });
+
+        function update() {
+          slides.forEach((s, i) => {
+            s.classList.toggle('active', i === index);
+            s.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+          });
+          Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === index));
+          window.location.hash = `#${index+1}`;
+        }
+
+        function goTo(i) {
+          index = (i + slides.length) % slides.length;
+          update();
+          // Confetti only on slides 1, 5, 8, 9 (0-indexed: 0, 4, 7, 8)
+          if ([0, 4, 7, 8].includes(index)) {
+          pulseConfetti();
+          }
+          animateIn(slides[index]);
+        }
+        function next() { goTo(index + 1); }
+        function prev() { goTo(index - 1); }
+
+        nextBtn.addEventListener('click', next);
+        prevBtn.addEventListener('click', prev);
+
+        // Keyboard
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+          if (e.key === 'ArrowLeft')  { e.preventDefault(); prev(); }
+        });
+
+        // Swipe
+        let touchStartX = null; let touchStartY = null; let t0 = 0;
+        app.addEventListener('touchstart', (e) => {
+          const t = e.changedTouches[0]; touchStartX = t.clientX; touchStartY = t.clientY; t0 = Date.now();
+        }, { passive: true });
+        app.addEventListener('touchend', (e) => {
+          if (touchStartX == null) return;
+          const t = e.changedTouches[0];
+          const dx = t.clientX - touchStartX; const dy = t.clientY - touchStartY; const dt = Date.now() - t0;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) && dt < 600) {
+            if (dx < 0) next(); else prev();
+          }
+          touchStartX = touchStartY = null;
+        });
+
+        // Hash navigation (optional direct)
+        if (window.location.hash) {
+          const n = parseInt(window.location.hash.replace('#',''), 10);
+          if (!isNaN(n) && n >= 1 && n <= slides.length) index = n - 1;
+          update();
+        }
+
+        // Parallax orbs light motion
+        document.addEventListener('pointermove', (e) => {
+          const { innerWidth: w, innerHeight: h } = window;
+          const x = (e.clientX / w - 0.5) * 10; // -5..5
+          const y = (e.clientY / h - 0.5) * 10;
+          document.querySelectorAll('.orb').forEach((o, i) => {
+            const k = (i+1) * 0.6;
+            o.style.transform = `translate(${x*k}px, ${y*k}px)`;
+          });
+        });
+
+        // Confetti pulse on slide change
+        function pulseConfetti() {
+          resizeCanvas();
+          const particles = Array.from({ length: 36 }, (_, i) => ({
+            x: confetti.width / 2,
+            y: confetti.height / 2,
+            r: 3 + Math.random() * 3,
+            a: Math.random() * Math.PI * 2,
+            v: 2 + Math.random() * 4,
+            life: 20 + Math.random() * 20,
+            color: pick([
+              'rgba(79,70,229,0.9)', 'rgba(6,182,212,0.9)', 'rgba(139,92,246,0.9)',
+              'rgba(244,63,94,0.9)', 'rgba(34,197,94,0.9)', 'rgba(245,158,11,0.9)'
+            ])
+          }));
+          let frame = 0;
+          const anim = () => {
+            frame++;
+            ctx.clearRect(0,0,confetti.width, confetti.height);
+            particles.forEach(p => {
+              p.x += Math.cos(p.a) * p.v;
+              p.y += Math.sin(p.a) * p.v + 0.4; // gravity
+              p.v *= 0.99;
+              p.life -= 1;
+              ctx.fillStyle = p.color;
+              ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+            });
+            if (frame < 28) requestAnimationFrame(anim);
+          };
+          anim();
+        }
+
+        function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+        function resizeCanvas(){
+          const rect = app.getBoundingClientRect();
+          const dpr = Math.max(1, window.devicePixelRatio || 1);
+          confetti.width = Math.floor(rect.width * dpr);
+          confetti.height = Math.floor(rect.height * dpr);
+          confetti.style.width = rect.width + 'px';
+          confetti.style.height = rect.height + 'px';
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Micro-animations when slide enters
+        function animateIn(slide){
+          if (!slide) return;
+          const headline = slide.querySelector('.headline');
+          if (headline) {
+            // Reset animation
+            headline.style.animation = 'none';
+            setTimeout(() => {
+              headline.style.animation = '';
+            }, 10);
+          }
+          const left = slide.querySelector('.left');
+          const right = slide.querySelector('.right');
+          [left, right].forEach((el, i) => {
+            if (!el) return;
+            el.animate([
+              { opacity: 0, transform: `translateY(${i?10:0}px)` },
+              { opacity: 1, transform: 'translateY(0)' }
+            ], { duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)' });
+          });
+          const chips = slide.querySelectorAll('.bullets li');
+          chips.forEach((c, i) => {
+            c.style.animation = 'none';
+            setTimeout(() => {
+              c.style.animation = '';
+              c.animate([
+                { opacity: 0, transform: 'scale(0.9) translateY(8px)' },
+            { opacity: 1, transform: 'scale(1) translateY(0)' }
+              ], { duration: 400, delay: i*60, easing: 'cubic-bezier(.2,.8,.2,1)' });
+            }, 10);
+          });
+        }
+
+        // Initialize first animation
+        animateIn(slides[0]);
+      })();
+    </script>
+  </body>
+</html>
